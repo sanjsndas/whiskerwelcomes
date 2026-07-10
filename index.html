@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Whiskers & Welcomes - Active Pet Programs</title>
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --primary: #1b4965;
+            --primary-light: #62b6cb;
+            --secondary: #f26419;
+            --accent: #f6bd60;
+            --bg-light: #fdfaf6;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes floatEffect {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseTrack {
+            0% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.2; }
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- ANIMATED INTRODUCTION SPLIT SECTION (No Hero Image) --- */
+        .intro-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2b3e 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-split::before {
+            content: '🐾';
+            position: absolute;
+            font-size: 30rem;
+            bottom: -100px;
+            right: -50px;
+            opacity: 0.03;
+            animation: floatEffect 8s ease-in-out infinite;
+        }
+
+        .intro-left {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideUp 1s ease forwards;
+        }
+
+        .intro-left h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .intro-left h1 span {
+            color: var(--accent);
+        }
+
+        .intro-left p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: #d1e2ed;
+        }
+
+        .intro-right {
+            background: radial-gradient(circle, rgba(98,182,203,0.2) 0%, rgba(27,73,101,0.4) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .animated-core {
+            width: 300px;
+            height: 300px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            box-shadow: 0 0 50px rgba(242,100,25,0.6);
+            animation: floatEffect 5s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border: 2px dashed var(--accent);
+            border-radius: 50%;
+            animation: pulseTrack 4s linear infinite;
+        }
+
+        /* --- MAIN LAYOUT STRUCTURE --- */
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- PROGRAM GRID WITH CONTEXTUAL IMAGES --- */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .program-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .program-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .program-content {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .program-content h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- LONG FORM ESSAY CONTENT STYLING --- */
+        .deep-dive-container {
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            margin-bottom: 60px;
+        }
+
+        .deep-dive-container h2 {
+            color: var(--primary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .deep-dive-container h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .deep-dive-container h3 {
+            color: var(--secondary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .deep-dive-container p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background-color: rgba(98,182,203,0.1);
+            border-left: 5px solid var(--primary-light);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 20px 30px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col p {
+            color: #d1e2ed;
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #d1e2ed;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #d1e2ed;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 968px) {
+            .intro-split {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            .intro-left {
+                padding: 40px 20px;
+                text-align: center;
+            }
+            .intro-left h1 {
+                font-size: 2.5rem;
+            }
+            .intro-right {
+                padding: 60px 20px;
+            }
+            .animated-core {
+                width: 200px;
+                height: 200px;
+                font-size: 3.5rem;
+            }
+            .pulse-ring {
+                width: 300px;
+                height: 300px;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .deep-dive-container {
+                padding: 30px 20px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🐾 Whiskers & <span>Welcomes</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="intro-split">
+        <div class="intro-left">
+            <h1>Elevating Pet Vitality Through <span>Active Play</span></h1>
+            <p>Welcome to Whiskers & Welcomes, where structured motion meets unconditional love. Explore our specialized physical and social engagement programs designed to tap into your pet's primal joy.</p>
+        </div>
+        <div class="intro-right">
+            <div class="pulse-ring"></div>
+            <div class="animated-core">🐕</div>
+        </div>
+    </section>
+
+    <main class="wrapper">
+        
+        <h2 class="section-title">Our Signature Core Programs</h2>
+        <p class="section-subtitle">Scientifically validated structures designed to keep canine minds sharp, feline frames fluid, and pet communities entirely interconnected.</p>
+
+        <div class="program-grid">
+            
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=800" alt="Dogs running together in a grassy park setting">
+                <div class="program-content">
+                    <h3>High-Velocity Agility Tracks</h3>
+                    <p>Designed for high-energy breeds requiring complex cognitive puzzles combined with rigorous physical challenges. Our agility tracks boost cardiac wellness and joint longevity.</p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=800" alt="Playful cat interacting with sensory toys">
+                <div class="program-content">
+                    <h3>Feline Sensory Enrichment Labs</h3>
+                    <p>Cats thrive on calculated movement. Our indoor sensory fields challenge domestic felines to safely deploy their tracking, hunting, and vertical climbing instincts.</p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&q=80&w=800" alt="Happy group of dogs socializing together">
+                <div class="program-content">
+                    <h3>Pack Integration Social Mixers</h3>
+                    <p>Safe social engagement is fundamental to a pet's behavioral health. Our carefully observed mixers help develop flawless communication frameworks across all species.</p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=800" alt="Dog receiving gentle therapeutic stretches from an expert">
+                <div class="program-content">
+                    <h3>Senior Range-of-Motion Therapy</h3>
+                    <p>Age shouldn't limit vitality. Our custom hydrotherapy and gentle flexibility programs are tailor-made to keep aging bones moving comfortably and pain-free.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="deep-dive-container">
+            
+            <h2>1. The Blueprint of Modern Pet Kinesiology</h2>
+            <p>Domestic pets today share a deep-seated evolutionary requirement for dynamic bodily engagement that is frequently unfulfilled by basic suburban lifestyles. At Whiskers & Welcomes, we approach pet care not merely as a service of passive oversight, but through a rigorous, scientifically backed framework of physical expression and psychological fortification. Our active programs recognize that canine and feline companions require systemic workouts to balance internal regulatory systems, enhance spatial intelligence, and eliminate stress-induced behaviors like destructive chewing or chronic separation anxiety.</p>
+            <p>Every activity within our facilities is developed under the strict supervision of veterinary practitioners and behavioral specialists. When a dog participates in one of our structured trail runs or precision agility configurations, they are executing tasks that trigger specific problem-solving neural circuits. This holistic integration of biological needs transforms behavior from the inside out, yielding a balanced, calm, and joyful companion at home.</p>
+
+            <div class="highlight-box">
+                <p>"Movement is medicine for the animal soul. Stripping away synthetic boundaries and allowing pets to move with purpose changes their physiology and behavioral health completely."</p>
+            </div>
+
+            <h2>2. Comprehensive Exploration of Our Active Initiatives</h2>
+            
+            <h3>Canine Agility and Proprioception Training</h3>
+            <p>Proprioception—the innate awareness of the position and movement of the body within a space—is an attribute that often diminishes when domestic dogs spend hours on flat laminate flooring or uniform lawns. Our specialized facilities include deliberately uneven, safely textured surfaces, customized balance blocks, variable-height jump grids, and dynamic tunnel sequences. These elements require dogs to consistently make micro-adjustments to their posture, activating core muscle configurations that protect against future soft-tissue damage or hip dysplasia.</p>
+            <p>We avoid repetitive, one-dimensional movements. Instead, our trainers lead dogs through non-linear agility paths that challenge their processing speeds. A dog navigating our multi-tier environments must calculate speed, angle, and timing rapidly. This balance of muscular activation and neurological calculation acts as a powerful preventative health measure, ensuring that internal biological mechanics are sustained throughout adulthood and into senior life stages.</p>
+
+            <h3>Feline Hydro-Activity and Vertical Play Integration</h3>
+            <p>The domestic feline is an evolutionary marvel designed for explosive kinetic bursts, complex vertical alignment, and highly focused predatory tracking. Unfortunately, modern residential spaces often limit their world to a horizontal plane. Whiskers & Welcomes breaks this static paradigm by crafting highly specialized three-dimensional vertical ecosystems. Utilizing safe step-ledges, wall-anchored bridges, tension-balanced climbing columns, and safe mechanical tracking toys, we encourage cats to express their inherent instincts fully.</p>
+            <p>Furthermore, for specific breeds requiring low-impact weight management or rehabilitation, we offer structured warm-water hydro-activity systems. Under careful individual supervision, aquatic resistance channels allow cats to gently engage major muscle systems without straining sensitive joints. This unique combination of vertical and fluid options offers comprehensive support for overweight cats, helping them safely regain mobility and natural agility.</p>
+
+            <h2>3. Behavioral Modification Through Directed Play</h2>
+            <p>A common mistake in contemporary pet care is treating behavioral issues as simple acts of defiance. In reality, modern pet issues like persistent barking, territorial tracking, or hyper-arousal usually stem from accumulated physiological energy. When a pet lacks a constructive channel for their energy, it will naturally manifest as unwanted behavior. Our specialized play frameworks are designed to intentionally redirect these drives into productive, structured habits.</p>
+            <p>By mimicking natural cooperative behaviors—such as pack retrieval tasks or structured tracking searches—we offer a positive channel for these innate impulses. Our staff uses subtle reinforcement structures to teach pets when to activate high-energy focus and, equally importantly, how to deliberately de-escalate back into a calm state. This self-regulation training carries over seamlessly to life at home, fostering a more peaceful environment for families.</p>
+
+            <h2>4. Dietary Synchronicity and Rest Management</h2>
+            <p>High-level activity requires equal focus on proper recovery and tailored nutrition. Whiskers & Welcomes balances our active programs with dedicated rest periods in quiet, light-optimized recovery zones. Our staff monitors each pet’s metabolic outputs, adjusting hydration levels and offering specialized nutritional snacks to support muscle recovery and steady energy.</p>
+            <p>We work closely with owners to coordinate activity times with home feeding schedules. This careful timing prevents digestive complications and ensures your pet maintains stable glucose levels throughout their workouts. This balanced approach to movement and rest ensures that every pet builds sustainable strength and stamina over time.</p>
+
+            <h2>5. Building a Connected Community Framework</h2>
+            <p>The mission of Whiskers & Welcomes extends far beyond our facility walls. We are dedicated to building a supportive community of educated, proactive pet parents. Through regular weekend clinics, live demonstration events, and interactive progress tracking, we empower owners to continue active enrichment practices right at home.</p>
+            <p>Our digital portal offers personalized activity metrics and customized exercise plans for every client. By bridging the gap between professional facility workouts and daily home care, we help families establish consistent habits that support long-term pet health. Together, we are redefining modern pet ownership and creating a healthier, happier world for our animal companions.</p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Whiskers & Welcomes</h4>
+                <p>Redefining pet vitality, longevity, and joy through scientifically backed active movement systems since 2018.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore Our Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Headquarters</h4>
+                <p>Whiskers & Welcomes Active Facilities</p>
+                <p>8422 Paws & Play Boulevard, Suite 100</p>
+                <p>Metro City, MC 90210</p>
+            </div>
+            <div class="footer-col">
+                <h4>Direct Contact</h4>
+                <p><strong>Phone:</strong> (555) 839-2275</p>
+                <p><strong>Email:</strong> info@whiskersandwelcomes.com</p>
+                <p><strong>Hours:</strong> Mon - Sun | 7:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Whiskers & Welcomes Services. All rights reserved.</p>
+            <p>Care, Motion, and Vitality for Your Best Friend.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

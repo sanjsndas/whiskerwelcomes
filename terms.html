@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | Whiskers & Welcomes - Active Pet Programs</title>
+    <style>
+        /* --- CSS RESET & VARIABLES (Consistent with home.html and privacy.html) --- */
+        :root {
+            --primary: #1b4965;
+            --primary-light: #62b6cb;
+            --secondary: #f26419;
+            --accent: #f6bd60;
+            --bg-light: #fdfaf6;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- MINI ANIMATED HEADER FOR TERMS --- */
+        .policy-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2b3e 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .policy-header p {
+            color: #d1e2ed;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideUp 1s ease forwards;
+        }
+
+        /* --- MAIN LAYOUT STRUCTURE --- */
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- LEGAL CONTENT STYLING --- */
+        .terms-box {
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            animation: slideUp 1.2s ease forwards;
+        }
+
+        .terms-box h2 {
+            color: var(--primary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+        }
+
+        .terms-box h3 {
+            color: var(--text-dark);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .terms-box p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        .terms-box ul, .terms-box ol {
+            margin-bottom: 25px;
+            padding-left: 25px;
+        }
+
+        .terms-box ul li, .terms-box ol li {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+
+        .meta-date {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            display: block;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .warning-notice {
+            background-color: rgba(242, 100, 25, 0.08);
+            border-left: 5px solid var(--secondary);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 20px 30px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col p {
+            color: #d1e2ed;
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #d1e2ed;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #d1e2ed;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .terms-box {
+                padding: 30px 20px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🐾 Whiskers & <span>Welcomes</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html" class="active">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- POLICY HEADER -->
+    <section class="policy-header">
+        <h1>Terms and Conditions of Service</h1>
+        <p>Please read these comprehensive service regulations carefully before initializing active pet registration protocols.</p>
+    </section>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="wrapper">
+        <div class="terms-box">
+            <span class="meta-date">Effective Date: July 8, 2026 | Document Reference: TOS-2026-V1</span>
+
+            <div class="warning-notice">
+                <p><strong>LEGAL NOTICE:</strong> By accessing our digital portals, using our automated activity schedulers, or enrolling domestic animals into our physical programs, you unconditionally agree to be bound by these legal frameworks. If you do not consent to all clauses within this Master Service Agreement, you are explicitly prohibited from configuring accounts or submitting physical booking requests.</p>
+            </div>
+
+            <h2>1. Structural Framework & Definitions</h2>
+            <p>Throughout this comprehensive legal instrument, the terms "Whiskers & Welcomes," "the Service," "we," "us," and "our" refer explicitly to the specialized corporate framework controlling our active pet physical programs and sensory enrichment networks. The terms "Client," "Pet Parent," "User," and "you" designate any legal individual who opens a billing or booking account on our home.html web environment, interacts with administrative personnel, or executes assignments via our operational systems. The phrase "Companion Animal," "Pet," or "Participant" defines any animal legally registered under your explicit custody for inclusion within high-velocity tracks, sensory simulation structures, behavioral therapy workflows, or senior agility recovery setups.</p>
+            <p>This document acts as an enforceable contract that supersedes prior spoken or written communications. It regulates structural check-ins, medical responsibilities, administrative cancellations, physical damage definitions, dynamic telemetry operations, data access limits, and our shared responsibilities during live active play phases.</p>
+
+            <h2>2. User Registrations & Eligibility Criteria</h2>
+            <p>To establish a fully functional profile within our administrative dashboard, you must be at least eighteen (18) years of age and hold absolute legal ownership or authenticated legal guardianship over the companion animal submitted for programmatic baseline testing. The Client guarantees that all identification documents, emergency contact phone registries, residential gate permissions, spatial tracking forms, and billing information uploaded during registration are entirely authentic, comprehensive, and up to date.</p>
+            <p>Falsification of identification variables, concealment of a pet's prior aggression history, or intentional misstatement of a participant's vaccination records constitutes a material breach of this agreement. This results in the immediate cancellation of your active privileges, forfeiture of any pending financial balances, and potential referral to local legal entities if animal safety frameworks are compromised.</p>
+
+            <h2>3. Veterinary & Biological Compliance Standards</h2>
+            <p>No companion animal will be permitted to access our high-velocity agility tracks, vertical feline columns, or hydrotherapy infrastructure without passing our comprehensive health validation process. Pet parents must upload digital copies of up-to-date veterinary records directly to our secure client dashboard before scheduling physical evaluations. For dogs, this requires proof of immunization against Rabies, DHPP, and Bordetella. For cats, valid proof of FVRCP and Rabies protection is mandatory.</p>
+            <p>Additionally, clients must confirm that their pets have received verified flea, tick, and internal parasite preventative treatments within thirty (30) days prior to arriving for any group social mixer or shared activity track. Whiskers & Welcomes retains the absolute right to refuse entry to any pet displaying visible indicators of infectious dermal irritations, external parasite infestations, respiratory abnormalities, unexplained lethargy, or unhealed surgical sites.</p>
+
+            <h2>4. Behavioral Screening & Safety Assessments</h2>
+            <p>Every domestic pet registered with Whiskers & Welcomes must undergo an introductory, one-on-one behavioral evaluation managed by our physical profiling teams. This orientation tracks touch responses, food drive reactions, spatial confinement behaviors, threshold responses, and reactivity levels when encountering new humans or other animals. Pets deemed a severe safety risk to staff or other animals will be barred from pack integration structures, though they may remain eligible for single-track, isolated physical programs.</p>
+            <p>The client retains full financial liability for any damage their pet inflicts on facility equipment, structural panels, or landscape assets during active play sessions. If a pet inflicts physical injury on another animal or an active handler due to a client concealing known aggressive behaviors, the client agrees to pay all subsequent medical costs, veterinary surgeries, and diagnostic fees.</p>
+
+            <h2>5. Financial Frameworks, Cancellations, & Package Terms</h2>
+            <p>All structured physical courses, track configurations, and sensory enrichment labs must be paid for in full prior to scheduling reservation dates. Payments are handled through secure, tokenized processing systems, and we do not store raw credit or debit card combinations on our direct web infrastructure. Recurring monthly subscription options are automatically charged to your primary payment method on the calendar date matching your initial signup window.</p>
+            <p>To cancel a scheduled individual track workout or a pack integration mixer without penalty, clients must submit a formal digital cancellation notice through our online portal at least twenty-four (24) hours before the session's start time. Cancellations made inside this 24-hour window will incur a full charge for that session, and no makeup credits or financial refunds will be issued. Multi-session packages must be completed within twelve (12) calendar months from the initial transaction date; any unused sessions remaining after this timeframe will automatically expire without refund.</p>
+
+            <h2>6. Operations & Telemetry Data Waiver</h2>
+            <p>As detailed in our privacy framework, our active programs rely on real-time fitness monitoring tags, accelerometers, and motion-capture tools to track your companion animal's vitals during movement routines. By checking your pet in for these activities, you grant Whiskers & Welcomes an unrestricted, royalty-free, global license to collect, process, and analyze these biometric data strings. This includes running speed tracking, heart rate charts, acceleration vectors, and step balances.</p>
+            <p>This technical data is used to optimize performance curves and prevent fatigue during workouts. While your personal human data is protected by our zero-sharing mandate, anonymized pet tracking data may be used in aggregate formats for veterinary research or to improve our training programs.</p>
+
+            <h2>7. Emergency Medical Authorization Protocols</h2>
+            <p>In the rare event that a pet encounters a sudden health crisis, joint injury, or unexpected illness while completing our active courses, our team will immediately attempt to contact the client using their emergency phone numbers. However, if the client or their backup contacts cannot be reached within a critical window, you hereby grant Whiskers & Welcomes explicit authority to secure professional veterinary care for your pet.</p>
+            <p>This authorization includes transporting the pet to their primary veterinary clinic or an emergency animal hospital, as well as consenting to diagnostic x-rays, pain-relief administration, fluid therapy, or urgent surgical interventions recommended by licensed veterinarians. The client assumes full financial responsibility for all costs incurred during these emergency procedures, and Whiskers & Welcomes will not be liable for medical decisions made in good faith to protect your animal's life.</p>
+
+            <h2>8. Intellectual Property & Digital Usage Restrictions</h2>
+            <p>The layout, custom coding sequences, graphic styles, text copy, logo designs, custom icons, and visual elements on home.html and all connected pages are the exclusive property of Whiskers & Welcomes. You are granted a limited, non-transferable, revocable license to navigate our website for personal, non-commercial scheduling purposes.</p>
+            <p>Any unauthorized harvesting of text content, copying of our programming code, scraping of training guides, or public reproduction of our custom materials for competing pet services is strictly prohibited. Violators will face immediate legal action for copyright infringement, commercial damages, and breach of contract.</p>
+
+            <h2>9. Comprehensive Limitation of Liability Framework</h2>
+            <p>While our active pet programs are designed with rigorous safety measures, all physical exercises involve natural risks of minor muscle strain, superficial skin scratches, or fatigue. Whiskers & Welcomes, its executive board, field staff, or facility coordinators will not be held liable for indirect, incidental, or unexpected injuries arising from a pet's natural participation in our agility courses, hydro-tracks, or social mixers.</p>
+            <p>Our total financial liability for any claim, loss, or injury connected to our services will never exceed the total dollar amount paid by the client for that specific pet's enrollment over the trailing ninety (90) day period. This limit applies regardless of whether the claim is based on negligence, contract breaches, or operational errors.</p>
+
+            <h2>10. Operational Modifications & Document Evolution</h2>
+            <p>Whiskers & Welcomes retains the absolute right to revise, modify, or update these terms at any time to adapt to new regulatory laws, facility expansions, or technical shifts in our software systems. Any structural revisions will be posted transparently here on terms.html, with an updated revision date prominently displayed at the top of the file.</p>
+            <p>Clients are encouraged to review these terms periodically to remain aware of their current obligations. Continuing to drop off your pet or using our digital platforms after updates are published constitutes your complete acceptance of the revised Master Service Agreement.</p>
+
+            <h2>11. Mandatory Dispute Resolution & Governing Law</h2>
+            <p>This agreement is governed by and construed in accordance with the laws of the jurisdiction where our main headquarters are located. Any disputes, claims, or disagreements arising from our active programs must first be submitted to informal mediation with our administrative management team.</p>
+            <p>If a resolution cannot be reached through amicable negotiation within sixty (60) calendar days, both parties agree to resolve the matter through binding, confidential arbitration administered by local commercial arbitration services. Both the client and Whiskers & Welcomes waive all rights to participate in class-action lawsuits or trial by jury for any service-related disagreements.</p>
+
+            <h2>12. Institutional Affirmation & Contact Mapping</h2>
+            <p>By completing your online registration or signing our physical onboarding documents, you formally certify that you have read all twelve sections of this Master Service Agreement. You confirm that you understand our safety frameworks, accept our billing terms, and agree to our emergency medical policies unconditionally. For any administrative clarifications, please contact our support desk directly via the credentials below.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER (Identical Address & Phone Number to home.html and privacy.html) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Whiskers & Welcomes</h4>
+                <p>Redefining pet vitality, longevity, and joy through scientifically backed active movement systems since 2018.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore Our Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Headquarters</h4>
+                <p>Whiskers & Welcomes Active Facilities</p>
+                <p>8422 Paws & Play Boulevard, Suite 100</p>
+                <p>Metro City, MC 90210</p>
+            </div>
+            <div class="footer-col">
+                <h4>Direct Contact</h4>
+                <p><strong>Phone:</strong> (555) 839-2275</p>
+                <p><strong>Email:</strong> info@whiskersandwelcomes.com</p>
+                <p><strong>Hours:</strong> Mon - Sun | 7:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Whiskers & Welcomes Services. All rights reserved.</p>
+            <p>Care, Motion, and Vitality for Your Best Friend.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

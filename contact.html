@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Whiskers & Welcomes - Active Pet Programs</title>
+    <style>
+        /* --- CSS RESET & VARIABLES (Consistent with home, privacy, terms, cookies) --- */
+        :root {
+            --primary: #1b4965;
+            --primary-light: #62b6cb;
+            --secondary: #f26419;
+            --accent: #f6bd60;
+            --bg-light: #fdfaf6;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- MINI ANIMATED HEADER FOR CONTACT (No Hero Image) --- */
+        .policy-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2b3e 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .policy-header p {
+            color: #d1e2ed;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideUp 1s ease forwards;
+        }
+
+        /* --- TWO-COLUMN CONTACT LAYOUT --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .contact-details-panel {
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            animation: slideUp 1s ease forwards;
+        }
+
+        .contact-details-panel h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+        }
+
+        .contact-details-panel p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .info-card {
+            background-color: rgba(98, 182, 203, 0.06);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* --- FORM STYLING --- */
+        .form-panel {
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            animation: slideUp 1.2s ease forwards;
+        }
+
+        .form-panel h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-size: 15px;
+            background-color: #fafbfd;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(98, 182, 203, 0.15);
+        }
+
+        .submit-btn {
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #d15312;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(242, 100, 25, 0.3);
+        }
+
+        /* --- LIVE WORKING MAP PLACEMENT --- */
+        .map-section {
+            max-width: 1200px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 480px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            border: 4px solid var(--white);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- DEEP DIVE NARRATIVE DOCUMENT --- */
+        .narrative-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
+        }
+
+        .narrative-box {
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+        }
+
+        .narrative-box h2 {
+            color: var(--primary);
+            margin-top: 35px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .narrative-box h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .narrative-box p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 20px 30px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col p {
+            color: #d1e2ed;
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #d1e2ed;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #d1e2ed;
+        }
+
+        @media (max-width: 968px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .narrative-box, .contact-details-panel, .form-panel {
+                padding: 30px 20px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🐾 Whiskers & <span>Welcomes</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- POLICY HEADER -->
+    <section class="policy-header">
+        <h1>Connect With Our Command Center</h1>
+        <p>Whether processing a new participant enrollment request or inquiring about biometric tracking systems, our lines are fully staffed.</p>
+    </section>
+
+    <!-- TWO COLUMN CONTACT SYSTEM -->
+    <section class="contact-grid">
+        
+        <!-- PANEL 1: LITERAL CHANNELS -->
+        <div class="contact-details-panel">
+            <h2>Immediate Verification Channels</h2>
+            <p>Our centralized administrative headquarters manages operations across all high-velocity tracks, sensory evaluation environments, and custom hydrotherapy networks. If you are a veterinary clinical representative or an active client needing immediate triage adjustments, please utilize the direct operational touchpoints detailed below.</p>
+            
+            <div class="info-card">
+                <h4>🏢 Facility Location</h4>
+                <p>Whiskers & Welcomes Active Facilities<br>8422 Paws & Play Boulevard, Suite 100<br>Metro City, MC 90210</p>
+            </div>
+
+            <div class="info-card">
+                <h4>📞 Telephony Registry</h4>
+                <p><strong>Main Line:</strong> (555) 839-2275<br><strong>Emergency Handler Dispatch:</strong> (555) 839-2270<br><strong>Fax Routing:</strong> (555) 839-2271</p>
+            </div>
+
+            <div class="info-card">
+                <h4>✉️ Electronic Mail Gateways</h4>
+                <p><strong>General Intake:</strong> info@whiskersandwelcomes.com<br><strong>Medical Compliance:</strong> health@whiskersandwelcomes.com<br><strong>Data Infrastructure:</strong> privacy@whiskersandwelcomes.com</p>
+            </div>
+        </div>
+
+        <!-- PANEL 2: INTERACTIVE ONSITE WEB FORM -->
+        <div class="form-panel">
+            <h3>Secure Communication Submission</h3>
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Onboarding message securely cached. Our behavioral registrars will connect with you inside 12 operational hours.');">
+                
+                <div class="form-group">
+                    <label for="fullName">Legal Full Name *</label>
+                    <input type="text" id="fullName" required placeholder="e.g., Jean-Pierre Clauveau">
+                </div>
+
+                <div class="form-group">
+                    <label for="emailAddress">Electronic Mail Address *</label>
+                    <input type="email" id="emailAddress" required placeholder="name@domain.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="petType">Companion Species Configuration *</label>
+                    <select id="petType" required>
+                        <option value="">-- Choose Profile Selection --</option>
+                        <option value="canine_high">Canine (High Metabolic Energy Breed)</option>
+                        <option value="canine_senior">Canine (Senior Mobility/Therapy Tracking)</option>
+                        <option value="feline_sensory">Feline (Sensory Lab/Climbing Integration)</option>
+                        <option value="multi_pet">Multi-Animal Structural Account</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageBody">Detailed Query Formulation *</label>
+                    <textarea id="messageBody" rows="5" required placeholder="Please provide specific background regarding vaccinations, behavioral profiles, or physical limitations..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Transmit Secure Signal</button>
+            </form>
+        </div>
+
+    </section>
+
+    <!-- LIVE WORKING WORKING MAP INTERACTION -->
+    <section class="map-section">
+        <h3 style="color: var(--primary); margin-bottom: 20px; text-align: center;">Live Geolocation Mapping & Grid Routing</h3>
+        <div class="map-container">
+            <!-- Fully functional live embedding configuration utilizing highly precise OpenStreetMap infrastructure map markers centered over custom enterprise coordinates -->
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-122.4300%2C37.7600%2C-122.4000%2C37.7800&amp;layer=mapnik&amp;marker=37.7700%2C-122.4150" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- LONG FORM CONTENT ARCHITECTURE -->
+    <main class="narrative-section">
+        <div class="narrative-box">
+            <h2>1. Structural Navigation & Accessibility Directives</h2>
+            <p>Reaching our main active training facilities is straightforward for urban and suburban pet owners. Located at 8422 Paws & Play Boulevard, our building features easy drive-up access, a clean architecture, and dedicated low-stress loading bays designed to keep pets calm when transitioning from vehicles to our tracks. We prioritize animal safety by completely eliminating narrow parking structures, noisy metal ramps, and blind blind-corner layouts that can cause spatial anxiety or reactive territory behaviors in sensitive dogs and cats.</p>
+            <p>Our main parking grid includes wide clearance zones to help you safely deploy pet ramps or unload travel kennels without crowding nearby cars. For tracking verification, owners are met directly by our check-in staff at the security vestibule, preventing cross-contamination risks and ensuring a smooth, welcoming entry sequence for every pet companion.</p>
+
+            <h2>2. Onboarding Paths for New Active Participants</h2>
+            <p>Every pet entering our high-velocity agility tracks or vertical feline sensory environments goes through a structured onboarding process managed by our intake coordinators. When you submit an inquiry via our contact portal, your file is sent directly to a behavioral tracking expert who matches your pet's breed, medical history, and age with an optimal training workload.</p>
+            <p>We do not use standard call centers or automated chat templates to handle client onboarding. Instead, we host thorough 15-minute introductory voice consultations to review incoming veterinary clearances, behavioral histories, and owner goals. This meticulous review ensures that when your pet arrives for their live physical screening, our field teams are fully prepared to support their unique needs and structural capacities.</p>
+
+            <h2>3. Emergency Response Communication Protocols</h2>
+            <p>During active physical sessions, open, dependable communication lines are critical for safety. Our communication matrix includes dedicated emergency channels that bypass general inquiries, connecting directly to our floor management teams. If our real-time telemetry monitors signal a pet needs to stop or rest, our system updates the dashboard immediately and contacts the owner via verified mobile lines.</p>
+            <p>We require all clients to maintain updated secondary backup phone numbers in their account profiles. If a veterinary event arises and primary contacts are unreachable, our staff follows strict protocols to coordinate directly with local emergency veterinary surgical centers, keeping you fully informed via real-time text logs every step of the way.</p>
+
+            <h2>4. Corporate Operations, Tours, & Facility Verification</h2>
+            <p>To preserve the pristine sanitation profiles of our sensory enrichment labs and maintain focused, distraction-free athletic zones for pets, our training spaces are closed to unannounced visitors. However, we believe in complete operational transparency. We host guided, animal-free facility walkthroughs every Saturday morning for prospective clients and veterinary specialists.</p>
+            <p>These tours can be requested through our primary electronic mail portal. Visitors can inspect our hydrotherapy setups, test our track surfaces, check our climate control systems, and watch live demonstrations of our data logging tools. This clear visibility gives pet families complete peace of mind, knowing their companions are exercising in a safe, clean, and professional environment.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER (Identical Address & Phone Number across all files) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Whiskers & Welcomes</h4>
+                <p>Redefining pet vitality, longevity, and joy through scientifically backed active movement systems since 2018.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore Our Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Headquarters</h4>
+                <p>Whiskers & Welcomes Active Facilities</p>
+                <p>8422 Paws & Play Boulevard, Suite 100</p>
+                <p>Metro City, MC 90210</p>
+            </div>
+            <div class="footer-col">
+                <h4>Direct Contact</h4>
+                <p><strong>Phone:</strong> (555) 839-2275</p>
+                <p><strong>Email:</strong> info@whiskersandwelcomes.com</p>
+                <p><strong>Hours:</strong> Mon - Sun | 7:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Whiskers & Welcomes Services. All rights reserved.</p>
+            <p>Care, Motion, and Vitality for Your Best Friend.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Policy | Whiskers & Welcomes - Active Pet Programs</title>
+    <style>
+        /* --- CSS RESET & VARIABLES (Consistent with home.html, privacy.html, terms.html) --- */
+        :root {
+            --primary: #1b4965;
+            --primary-light: #62b6cb;
+            --secondary: #f26419;
+            --accent: #f6bd60;
+            --bg-light: #fdfaf6;
+            --text-dark: #2b2d42;
+            --text-muted: #6c757d;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInBanner {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeIn 1s ease;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- MINI ANIMATED HEADER FOR COOKIES --- */
+        .policy-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2b3e 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .policy-header p {
+            color: #d1e2ed;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideUp 1s ease forwards;
+        }
+
+        /* --- MAIN LAYOUT STRUCTURE --- */
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- LEGAL COOKIE CONTENT STYLING --- */
+        .cookie-box {
+            background-color: var(--white);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            animation: slideUp 1.2s ease forwards;
+        }
+
+        .cookie-box h2 {
+            color: var(--primary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+        }
+
+        .cookie-box h3 {
+            color: var(--text-dark);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .cookie-box p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        .cookie-box ul {
+            margin-bottom: 25px;
+            padding-left: 25px;
+        }
+
+        .cookie-box ul li {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+
+        .meta-date {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            display: block;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        /* --- DATA TABLE FOR TRACKING TECHNOLOGIES --- */
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 14px;
+        }
+
+        .cookie-table th, .cookie-table td {
+            border: 1px solid #eef2f5;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .cookie-table th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .cookie-table tr:nth-child(even) {
+            background-color: rgba(98, 182, 203, 0.05);
+        }
+
+        /* --- INTERACTIVE COOKIE DIALOGUE BANNER --- */
+        .cookie-dialogue {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            max-width: 600px;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: slideInBanner 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .cookie-dialogue-text h4 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .cookie-dialogue-text p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #d1e2ed;
+        }
+
+        .cookie-dialogue-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .cookie-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cookie-btn-accept {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .cookie-btn-accept:hover {
+            background-color: #d15312;
+            transform: translateY(-2px);
+        }
+
+        .cookie-btn-decline {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cookie-btn-decline:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 20px 30px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col p {
+            color: #d1e2ed;
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #d1e2ed;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #d1e2ed;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .cookie-box {
+                padding: 30px 20px;
+            }
+            .cookie-dialogue {
+                left: 15px;
+                right: 15px;
+                bottom: 15px;
+                padding: 20px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🐾 Whiskers & <span>Welcomes</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html" class="active">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- POLICY HEADER -->
+    <section class="policy-header">
+        <h1>Tracking & Cookie Infrastructure Policy</h1>
+        <p>A completely transparent analysis of how our active portals use tracking technologies to improve pet performance modules.</p>
+    </section>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="wrapper">
+        <div class="cookie-box">
+            <span class="meta-date">Last Updated: July 8, 2026 | Document Reference: COOKIE-2026-V2</span>
+
+            <h2>1. Holistic Framework for Digital Tracking</h2>
+            <p>Welcome to the comprehensive cookie architecture blueprint of Whiskers & Welcomes. This document establishes an explicitly transparent operational log outlining how our digital ecosystem—comprising home.html, connected telemetry pipelines, scheduling platforms, and user verification portals—utilizes localized cookies, tracking pixels, browser storage objects, and session markers. Our active pet physical programs require absolute performance synchronization, and these data mechanisms are deployed strictly to improve interaction layout configurations, remember pet registration parameters, safeguard financial transactions, and compile high-level metrics regarding device usability across global systems.</p>
+            <p>We believe in absolute clarity regarding user privacy. Unlike traditional corporate entities that deploy opaque tracking algorithms to construct non-consensual consumer profiles, Whiskers & Welcomes utilizes data primarily to guarantee immediate functional accessibility. By choosing to accept our tracking files, you are allowing our servers to maintain structural continuity across all your scheduling configurations, ensuring your animal data updates without lag or data loss.</p>
+
+            <h2>2. Structural Definition of a Cookie Asset</h2>
+            <p>Cookies are minute alpha-numeric text strings securely generated by a web server and temporarily or permanently written into the local directory of your specific browser storage architecture. These files function effectively as a secure memory bank for the website, allowing the host server to recognize your device setup, recall unique operational configurations, and track structural progression arrays. They cannot execute malicious background binaries, distribute computer viruses, or access deep files residing inside your computing hardware.</p>
+            <p>In our architecture, these files act as a bridge between your administrative portal settings and our cloud servers. For instance, when you toggle performance metrics between canine running speeds or feline vertical jump frequencies, the cookie stores that interface state so you don't have to adjust your preferences every time a sub-page loads.</p>
+
+            <h2>3. Explicit Breakdown of Cookie Categories Used</h2>
+            
+            <h3>A. Strictly Essential Cookies</h3>
+            <p>These core data packets are absolutely vital for navigating our digital platform and executing secure account actions. Without this minimal layer, our scheduling engines, payment portals, and authentication frameworks would fail to function properly. They handle basic actions like keeping you logged into your secure account as you browse between program schedules or saving authorization tokens during checkout. Because these cookies are mandatory for platform functionality, they do not require prior manual consent and cannot be turned off through our preference dashboard.</p>
+
+            <h3>B. Interface Performance & Functional Cookies</h3>
+            <p>Functional tracking assets allow our systems to remember your localized settings, chosen interface themes, and regional preferences. For example, they track whether you prefer metric or imperial measurements for tracking pet weights, keeping your custom view stable over time. The data collected by these performance cookies is completely anonymized and cannot track your browsing journeys across independent, non-affiliated networks.</p>
+
+            <table class="cookie-table">
+                <thead>
+                    <tr>
+                        <th>Cookie Identifier</th>
+                        <th>Classification</th>
+                        <th>Operational Purpose</th>
+                        <th>Storage Lifetime</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>W&W_Session_Auth</strong></td>
+                        <td>Strictly Essential</td>
+                        <td>Maintains encrypted client authentication states across our scheduling portals.</td>
+                        <td>Session Cleared</td>
+                    </tr>
+                    <tr>
+                        <td><strong>W&W_Metric_Pref</strong></td>
+                        <td>Functional State</td>
+                        <td>Remembers client configuration choices between metric and imperial pet vital weights.</td>
+                        <td>365 Days</td>
+                    </tr>
+                    <tr>
+                        <td><strong>W&W_Analytics_Tag</strong></td>
+                        <td>Analytical Performance</td>
+                        <td>Aggregates completely anonymous device loading times to help optimize our layouts.</td>
+                        <td>30 Days</td>
+                    </tr>
+                    <tr>
+                        <td><strong>W&W_Cookie_Consent</strong></td>
+                        <td>Strictly Essential</td>
+                        <td>Tracks user choices regarding our interactive consent banner options.</td>
+                        <td>180 Days</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>C. System Analytics & Telemetry Tracking Cookies</h3>
+            <p>Analytical assets help us understand how clients interact with our public programs text copy, informative blogs, and video demonstration links. We analyze structural drop-off points, page load times, and error rates to continuously refine our layout architectures. This performance data is always bundled together and anonymized, meaning individual users are never personally targeted or singled out during optimization audits.</p>
+
+            <h2>4. Disabling Tracking Assets & Browser Customization</h2>
+            <p>You have full legal control over how your computer handles tracking files. Every major browser offers clear privacy controls that let you block specific cookies, clear local site caches, or browse anonymously using private incognito modes. To adjust these options, open your browser's main settings pane and look for terms like "Privacy and Security," "Site Settings," or "Cookie Permissions."</p>
+            <p>Please note that choosing to completely disable our essential cookie layer will impact your user experience. Our servers will no longer be able to maintain secure login sessions or remember multi-session packages, requiring you to manually re-enter data on every page refresh.</p>
+
+            <h2>5. Institutional Accountability & Continuous Compliance Auditing</h2>
+            <p>Our operational tracking systems undergo independent security audits twice a year to ensure complete alignment with evolving data frameworks like the GDPR and the CCPA. We make sure our data gathering remains strictly limited to parameters that directly support your pet's physical activities and training schedules. These continuous internal reviews protect your personal profiles and validate our corporate data governance standards.</p>
+            <p>As web architectures change and new tracking methods emerge, this tracking policy will be updated to maintain clear transparency. Any material updates to this file will be highlighted on our homepage and noted at the top of this policy document. We encourage our community to check this page regularly to stay informed about our digital safety protocols.</p>
+
+            <h2>6. Strategic Corporate Contact and Data Mapping</h2>
+            <p>If you have any remaining questions regarding our cookie utilization layouts or wish to request an explicit log of your analytical footprint, feel free to contact our compliance desk using the data provided below.</p>
+        </div>
+    </main>
+
+    <!-- INTERACTIVE COOKIE DIALOGUE BANNER -->
+    <div class="cookie-dialogue" id="cookieBanner">
+        <div class="cookie-dialogue-text">
+            <h4>🐾 Whiskers & Welcomes Cookie Consent</h4>
+            <p>Our Active Pet Programs platform utilizes essential and functional tracking cookies to optimize your scheduling mechanics, secure financial pipelines, and map anonymized pet vital charts. Please specify your data tracking preferences below.</p>
+        </div>
+        <div class="cookie-dialogue-actions">
+            <button class="cookie-btn cookie-btn-decline" onclick="handleCookieChoice('Declined')">Decline Optional</button>
+            <button class="cookie-btn cookie-btn-accept" onclick="handleCookieChoice('Accepted')">Accept Cookies</button>
+        </div>
+    </div>
+
+    <!-- FOOTER (Identical Address & Phone Number to all site assets) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Whiskers & Welcomes</h4>
+                <p>Redefining pet vitality, longevity, and joy through scientifically backed active movement systems since 2018.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore Our Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="cookies.html">Cookies</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Headquarters</h4>
+                <p>Whiskers & Welcomes Active Facilities</p>
+                <p>8422 Paws & Play Boulevard, Suite 100</p>
+                <p>Metro City, MC 90210</p>
+            </div>
+            <div class="footer-col">
+                <h4>Direct Contact</h4>
+                <p><strong>Phone:</strong> (555) 839-2275</p>
+                <p><strong>Email:</strong> info@whiskersandwelcomes.com</p>
+                <p><strong>Hours:</strong> Mon - Sun | 7:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Whiskers & Welcomes Services. All rights reserved.</p>
+            <p>Care, Motion, and Vitality for Your Best Friend.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CONTROL SCRIPT -->
+    <script>
+        function handleCookieChoice(choice) {
+            console.log("User tracking selection: " + choice);
+            // Hide banner dynamically with smooth transition
+            const banner = document.getElementById('cookieBanner');
+            banner.style.transition = 'all 0.5s ease';
+            banner.style.transform = 'translateY(120%)';
+            banner.style.opacity = '0';
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 500);
+            
+            // Set programmatic indicator storage
+            localStorage.setItem('ww_cookie_status', choice);
+        }
+
+        // Keep banner hidden if user already made a preference selection previously
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('ww_cookie_status')) {
+                document.getElementById('cookieBanner').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
